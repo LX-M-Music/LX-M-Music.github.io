@@ -81,9 +81,12 @@ const mascot = mascots[Math.floor(Math.random() * mascots.length)];
         pointer-events: none;
       }
       #lxm-splash .mascot {
-        width: 132px;
-        height: 132px;
-        object-fit: contain;
+        width: 138px;
+        height: 138px;
+        object-fit: cover;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
         animation: mascot-bob 1.6s ease-in-out infinite;
       }
       #lxm-splash .wordmark {
