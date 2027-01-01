@@ -1,4 +1,20 @@
-> 本页由脚本自动同步自应用仓库 [LX-M-Music/lx-m_lx-Miao-moe-music-desktop](https://github.com/LX-M-Music/lx-m_lx-Miao-moe-music-desktop)（当前版本 v2.13.0） · 同步时间 2026-12-31 09:45（UTC+8）。
+> 本页由脚本自动同步自应用仓库 [LX-M-Music/lx-m_lx-Miao-moe-music-desktop](https://github.com/LX-M-Music/lx-m_lx-Miao-moe-music-desktop)（当前版本 v2.11.4） · 同步时间 2027-01-01 09:56（UTC+8）。
+
+## 🎉 2027 新年通知
+
+喜气羊羊迎新年！值此辞旧迎新之际，LX-M Music 祝大家新年快乐、万事顺意、平安喜乐！
+
+愿新的一年里，大家都能像喜羊羊一样机智勇敢、元气满满，像懒羊羊一样吃好睡好、烦恼全消；愿你羊羊得意、三羊开泰、羊眉吐气，所有美好都“羊”溢而来，烦恼统统“羊”长而去！
+
+感谢大家一直以来的支持与陪伴。现向大家说明后续安排：
+
+- 本仓库即将归档，后续不再进行较大的代码改动和 Bug 修复；已有代码和发布版本会继续保留，供查阅与下载。
+- 新的软件将在 [LX-M-Music/lx-m-next](https://github.com/LX-M-Music/lx-m-next) 继续开发。
+- 正式发布之前将采取闭源测试，`lx-m-next` 目前为私有仓库，暂不对外公开，敬请期待。
+
+再次感谢一路同行，祝大家新年喜气羊羊、好运连连！
+
+---
 
 <p align="center"><img width="200" src="./doc/images/icon.png" alt="LX-M Music"></p>
 
@@ -102,6 +118,16 @@ flowchart LR
 4. 在“设置 → 播放设置 → 优先播放的音质”中选择音质。
 5. 使用基本设置中的“音源音质检测”检查各平台的音质请求结果。
 
+**音源更新：** 在线导入的原始链接会随音源记录保存。音源发现新版本时，弹窗可直接点击“更新”；也可在同区域的“自定义音源更新”中单独填写、检查或自动比对地址。检查只读取脚本元数据、不执行脚本；HTTPS 更新地址可带路径与查询参数（不限制为 GitHub 等固定域名），实际安装前会再次确认并校验版本、名称和 SHA-256。指向本机或私有网络、带凭据或不安全的地址会被拒绝；更新地址发生重定向时需填写最终 HTTPS 直链。
+
+**自定义源音质：** 自定义源在 `init` 中声明的 `qualitys` 就是该平台的可用档位清单。下载弹窗会直接列出源声明的全部档位，不再要求歌曲元数据（`meta._qualitys`）也标出该档位；播放和下载会按所选档位请求，源未声明所选档位时按 `QUALITYS` 顺序逐级降级。音质检测对每个声明档位都用搜索结果请求，并按源实际返回的档位判定；源把高档位降级返回低档位时，不会把该高档位标为支持。
+
+**下载多音源负载均衡：** 位于“下载设置 → 多音源下载负载均衡”，默认关闭。开启后可按平台（网易云、QQ、酷狗、酷我、咪咕）勾选多个 LX 自定义源；下载获取播放链接时按轮询分配，某个源失败或超时自动换下一个，成功即停止。仅对加载成功且声明支持该平台的源生效；未勾选或全部失败时仍回退到平台当前音源。该功能只影响下载，不影响播放。
+
+**播放预加载：** 位于“播放设置 → 播放预加载”，默认关闭。开启后可设置预取歌曲数量（1–5 首，默认 2 首）和开播后延迟秒数（1–120 秒，默认 10 秒）。当前歌曲正常播放满设定时长后，才会提前获取当前播放队列中后 N 首的播放链接（只取链接，不下载音频）；刚开播时不会立即预取，避免占用带宽拖慢当前歌曲。提前切歌、暂停、队列变化或播放出错会取消尚未完成的预取，切歌时优先复用仍然有效的链接。
+
+**QMC2 加密音频：** 自定义源可以直接返回 LX-X 2.0 的 `{ url, ekey, format, quality }`（也兼容纯 URL 字符串与 `{ data: { url, ekey } }` 包装）。对于 `.mflac` / `.mgg` 等 QMC2 资源，桌面端主进程会按请求的字节范围从 CDN 拉流并就地解密，仅通过 `127.0.0.1` 的随机 token URL 提供给播放器与下载器；`ekey` 不会写入播放地址缓存，本地中继 URL 也不会被当作可跨重启复用的直链。下载时按解密后的真实扩展名保存（例如 MGG 保存为 OGG）。
+
 **优先音质：** `128k` · `320k` · `flac` · `flac24bit` · `hires` · `atmos` · `master`
 
 | 行为 | 说明 |
@@ -163,8 +189,8 @@ flowchart LR
 | 应用隔离 | 使用 LX-M 独立的应用标识与用户数据目录 |
 | Windows 常规安装 | `%APPDATA%\LX-M Music`，其中 `LxDatas` 保存设置和歌单等数据 |
 | 旧目录迁移 | 复制可迁移的数据到 LX-M 目录，后续分别保存 |
-| 便携模式 | 使用自己的用户数据目录 |
-| 备份与恢复 | 设置 → 备份与恢复 |
+| 便携模式 | 绿色版与单文件便携版都把配置、会话缓存、日志与临时文件写入程序所在目录的 `portable` 文件夹：用户数据在 `portable\userData`，临时文件在 `portable\temp`，默认下载目录为 `portable\downloads`。单文件便携版跟随外层启动器所在目录，不写入 `%APPDATA%`。 |
+| 备份与恢复 | 设置 → 备份与恢复。“所有数据”可包含账号 Cookie、LX / MusicFree 音源脚本及来源链接；这些新同步开关也随设置备份/恢复。备份文件可能含敏感凭据和可执行脚本，请妥善保管；WebDAV 连接凭据仍不参与备份。 |
 
 ## 开发与构建
 
@@ -327,6 +353,7 @@ Windows 上也可以把插件文件夹拖到 `pack.cmd`，把文件夹或 ZIP �
 | 桌面歌词 | [SettingDesktopLyric.vue](./src/renderer/views/Setting/components/SettingDesktopLyric.vue)、[App.vue](./src/renderer-lyric/App.vue) |
 | 插件商店与官方插件 | [安装管理](./src/main/modules/optionalPlugins/manager.ts)、[插件源码](./src/optional-plugins)、[构建与发布](./plugins/README.md) |
 | MusicFree 音源兼容 | [使用与兼容范围](./doc/musicfree-compatibility.md)、[统一自定义源导入管理](./src/renderer/views/Setting/components/UserApiModal.vue)、[隔离运行环境](./src/main/modules/musicFree) |
+| QMC2 流式解密 | [说明与边界](./doc/qmc-streaming.md)、[本地 Range 中继](./src/main/modules/qmc/relay.ts)、[QMC2 解密器](./src/main/modules/qmc/crypto.ts)、[自定义源适配](./src/renderer/core/useApp/useInitUserApi.ts) |
 
 <details>
 <summary><strong>开发者扩展音源加载器</strong></summary>
